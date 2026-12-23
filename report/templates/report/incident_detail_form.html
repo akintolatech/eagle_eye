@@ -1,0 +1,89 @@
+{% extends "report/report_dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Incident Form{% endblock %}
+
+{% block content %}
+
+<section class="report-page">
+
+    <header class="report-header">
+        <a class="back-link" href="{% url 'report:report_dashboard' %}">
+            ← Back to Incident Types
+        </a>
+
+        <span class="priority-badge priority-{{ incident_type.priority|lower }}">
+            {{ incident_type.get_priority_display }} · {{ incident_type.escalation_minutes }} min SLA
+        </span>
+
+        <h1>{{ incident_type.title }}</h1>
+        <p>{{ incident_type.description }}</p>
+    </header>
+
+    <aside class="matrix-brief">
+        <div>
+            <strong>Escalate to:</strong>
+            {{ incident_type.escalate_to }}
+        </div>
+
+        <div>
+            <strong>Minimum evidence:</strong>
+            {{ incident_type.minimum_evidence }}
+        </div>
+
+        <div class="safety-note">
+            Safety first: do not intervene physically; photos only if safe.
+        </div>
+    </aside>
+
+    <div class="incident-form-container">
+
+        <form class="auth-form report-form"
+              method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}
+                            <span class="required-mark">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <small class="field-error">
+                            {{ field.errors|striptags }}
+                        </small>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn-submit">
+                Submit Incident Report
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

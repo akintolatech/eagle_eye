@@ -1,0 +1,103 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+
+:root {
+    color-scheme: light dark;
+
+    /* =========================================================
+       GREEN THEME CONFIGURATION
+       ========================================================= */
+
+    --gradient1: #10B981; /* Emerald Green */
+    --gradient2: #059669; /* Forest Emerald */
+
+    /* Brand Green */
+    --pry-color: #10B981;
+    --pry-color-transparent: rgba(16, 185, 129, 0.15);
+    --pry-color-dark: #059669;
+    --sec-color: #059669;
+    --sec-color-transparent: rgba(5, 150, 105, 0.15);
+
+    /* Theme */
+    --bgcolor: #F8FAFC;
+    --fgcolor: #FFFFFF;
+    --fgcolor-transparent: rgba(255, 255, 255, 0.15);
+
+    --text: #0F172A;
+    --muted: #64748B;
+
+    --line: #E2E8F0;
+    --border: #CBD5E1;
+
+    /* Components */
+    --input-bg: #F8FAFC;
+    --input-text: #0F172A;
+    --input-border: #CBD5E1;
+
+    --readonly-bg: #F1F5F9;
+    --readonly-text: #475569;
+
+    --label-color: #0F172A;
+
+    --toggle-bg: #F1F5F9;
+    --toggle-text: #475569;
+    --toggle-hover-bg: #E2E8F0;
+
+    --card-bg: #FFFFFF;
+
+    --box-shadow: rgba(16, 185, 129, 0.08);
+    --soft-shadow: rgba(0, 0, 0, 0.05);
+
+    /* Dimensions */
+    --rad: 12px;
+    --radius: 28px;
+    --max: 1320px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light: #064E3B;
+        --lighter: #022C22;
+
+        --dark: #022C22;
+        --blue: #34D399;
+        --soft-blue: #6EE7B7;
+
+        --pry-color: #34D399;
+        --pry-color-transparent: rgba(52, 211, 153, 0.15);
+        --pry-color-dark: #10B981;
+        --sec-color: #059669;
+        --sec-color-transparent: rgba(5, 150, 105, 0.2);
+
+        --bgcolor: #022C22;
+        --fgcolor: #064E3B;
+        --fgcolor-transparent: rgba(6, 78, 59, 0.5);
+
+        --text: #F8FAFC;
+        --muted: #94A3B8;
+
+        --line: #0D4738;
+        --border: #0F5B47;
+
+        --input-bg: #03362A;
+        --input-text: #F8FAFC;
+        --input-border: #0F5B47;
+
+        --readonly-bg: #022C22;
+        --readonly-text: #CBD5E1;
+
+        --label-color: #D1FAE5;
+
+        --toggle-bg: #044335;
+        --toggle-text: #CBD5E1;
+        --toggle-hover-bg: #065342;
+
+        --card-bg: #064E3B;
+
+        --box-shadow: rgba(0, 0, 0, 0.3);
+        --soft-shadow: rgba(0, 0, 0, 0.2);
+    }
+}

@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create an Account{% endblock %}
+
+{% block content %}
+
+<div class="auth-form">
+
+    <!-- Brand Logo -->
+    <a href="/" class="auth-brand">
+        <img src="{% static 'img/logo.png' %}" alt="Eagle Eye">
+        <span>Eagle Eye</span>
+    </a>
+
+    <h1>Create your account.</h1>
+
+    <p class="subtitle">
+        Join Eagle Eye and stay connected with your community.
+    </p>
+
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="form-group">
+            <label for="id_username">Username</label>
+
+            <div class="input-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+                </svg>
+
+                <input type="text"
+                       name="username"
+                       id="id_username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       value="{{ user_form.username.value|default:'' }}"
+                       required>
+            </div>
+
+            {{ user_form.username.errors }}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="id_email">Email Address</label>
+
+            <div class="input-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H4.5A2.25 2.25 0 0 1 2.25 17.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5H4.5a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+                </svg>
+
+                <input type="email"
+                       name="email"
+                       id="id_email"
+                       class="form-control"
+                       placeholder="Enter your email address"
+                       value="{{ user_form.email.value|default:'' }}"
+                       required>
+            </div>
+
+            {{ user_form.email.errors }}
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label for="id_password">Password</label>
+
+            <div class="input-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                </svg>
+
+                <input type="password"
+                       name="password"
+                       id="id_password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            {{ user_form.password.errors }}
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <label for="id_password2">Confirm Password</label>
+
+            <div class="input-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                </svg>
+
+                <input type="password"
+                       name="password2"
+                       id="id_password2"
+                       class="form-control"
+                       placeholder="Confirm your password"
+                       required>
+            </div>
+
+            {{ user_form.password2.errors }}
+        </div>
+
+        <!-- Location Section -->
+        <div class="register-section">
+            <h3>Location Information</h3>
+            <p>Select your Local Government Area and Ward.</p>
+        </div>
+
+        <!-- LGA -->
+        <div class="form-group">
+            <label for="id_lga">Local Government Area</label>
+
+            <div class="input-wrapper select-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 21s-7.5-4.5-7.5-11.25a7.5 7.5 0 1 1 15 0C19.5 16.5 12 21 12 21Z"/>
+                    <circle cx="12" cy="9.75" r="2.25"/>
+                </svg>
+
+                <select name="lga"
+                        id="id_lga"
+                        class="form-control"
+                        required>
+                    <option value="">Select your LGA</option>
+
+                    {% for lga in user_form.fields.lga.queryset %}
+                        <option value="{{ lga.id }}"
+                            {% if user_form.lga.value|stringformat:"s" == lga.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ lga.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {{ user_form.lga.errors }}
+        </div>
+
+        <!-- Ward -->
+        <div class="form-group">
+            <label for="id_ward">Ward</label>
+
+            <div class="input-wrapper select-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M3 10.5 12 3l9 7.5M5.25 9v11.25h13.5V9M9 20.25v-6h6v6"/>
+                </svg>
+
+                <select name="ward"
+                        id="id_ward"
+                        class="form-control"
+                        required>
+                    <option value="">Select your Ward</option>
+                </select>
+            </div>
+
+            {{ user_form.ward.errors }}
+        </div>
+
+        <!-- General Form Errors -->
+        {% if user_form.non_field_errors %}
+            <div class="form-errors">
+                {{ user_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-submit btn-pry">
+            Create My Account
+        </button>
+
+        <!-- Footer -->
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+
+    </form>
+
+</div>
+
+
+<!-- Dynamic Ward Loading -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lgaSelect = document.getElementById("id_lga");
+    const wardSelect = document.getElementById("id_ward");
+
+    if (!lgaSelect || !wardSelect) return;
+
+    const loadWards = async (lgaId, selectedWard = "") => {
+
+        wardSelect.innerHTML =
+            '<option value="">Loading wards...</option>';
+
+        wardSelect.disabled = true;
+
+        if (!lgaId) {
+            wardSelect.innerHTML =
+                '<option value="">Select your Ward</option>';
+            wardSelect.disabled = false;
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "{% url 'load_wards' %}?lga_id=" +
+                encodeURIComponent(lgaId)
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load wards");
+            }
+
+            const data = await response.json();
+
+            wardSelect.innerHTML =
+                '<option value="">Select your Ward</option>';
+
+            data.wards.forEach(ward => {
+
+                const option = document.createElement("option");
+
+                option.value = ward.id;
+                option.textContent = ward.name;
+
+                if (String(ward.id) === String(selectedWard)) {
+                    option.selected = true;
+                }
+
+                wardSelect.appendChild(option);
+
+            });
+
+            wardSelect.disabled = false;
+
+        } catch (error) {
+
+            console.error(error);
+
+            wardSelect.innerHTML =
+                '<option value="">Error loading wards</option>';
+
+        }
+    };
+
+    lgaSelect.addEventListener("change", function () {
+        loadWards(this.value);
+    });
+
+    // Restore selected ward after validation errors.
+    if (lgaSelect.value) {
+        loadWards(
+            lgaSelect.value,
+            "{{ user_form.ward.value|default:''|escapejs }}"
+        );
+    }
+
+});
+</script>
+
+{% endblock %}

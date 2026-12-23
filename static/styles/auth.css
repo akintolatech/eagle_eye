@@ -1,0 +1,588 @@
+/* =========================================================
+   AUTHENTICATION & LOGIN DASHBOARD STYLES (GREEN THEME)
+   ========================================================= */
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background-color: var(--bgcolor);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 968px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+    .landing-container {
+        display: none;
+    }
+}
+
+/* --- Left Side: Login Form --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    background-color: var(--fgcolor);
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+    text-decoration: none;
+}
+
+.auth-brand img {
+    height: 90px;
+    width: auto;
+}
+
+.auth-brand span {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.auth-form h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+}
+
+.auth-form .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 2rem 0;
+}
+
+/* Form Fields */
+.form-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--label-color);
+    margin-bottom: 6px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper svg, .input-wrapper .icon {
+    position: absolute;
+    left: 14px;
+    color: var(--muted);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.form-control {
+    width: 100%;
+    height: 52px;
+    padding: 0 14px 0 46px;
+    border-radius: var(--rad);
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font-size: 15px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--pry-color);
+    box-shadow: 0 0 0 4px var(--pry-color-transparent);
+    background-color: var(--fgcolor);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--pry-color);
+}
+
+/* Forgot Password Link */
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.forgot-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pry-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: var(--pry-color-dark);
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    height: 52px;
+    border-radius: var(--rad);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Separator */
+.auth-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+}
+
+.auth-separator:not(:empty)::before {
+    margin-right: .75em;
+}
+
+.auth-separator:not(:empty)::after {
+    margin-left: .75em;
+}
+
+/* Social Login Buttons */
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+
+.btn-pry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    background-color: var(--pry-color);
+    color: var(--fgcolor);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-social:hover {
+    background-color: var(--toggle-hover-bg);
+    border-color: var(--input-border);
+}
+
+
+/* Auth Footer */
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--pry-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Right Side: Dashboard Landing Showcase --- */
+.landing-container {
+    background: linear-gradient(135deg, #064E3B 0%, #0D9488 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.landing-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: radial-gradient(circle at 20% 30%, #FFFFFF 1px, transparent 1px),
+                      radial-gradient(circle at 80% 70%, #FFFFFF 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.preview-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    z-index: 1;
+    margin-bottom: 2.5rem;
+    perspective: 1000px;
+}
+
+.dashboard-preview {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(2, 44, 28, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transform: rotateX(2deg) rotateY(-2deg);
+    transition: transform 0.5s ease;
+}
+
+.preview-wrapper:hover .dashboard-preview {
+    transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+}
+
+.floating-badge {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+}
+
+.floating-badge img {
+    width: 32px;
+    height: 32px;
+}
+
+.landing-content {
+    text-align: center;
+    max-width: 480px;
+    z-index: 1;
+}
+
+.landing-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.landing-content p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+}
+
+
+
+/* =========================================================
+   INCIDENT REPORT FORM
+   Uses the existing authentication theme
+   ========================================================= */
+
+.report-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+    color: var(--text);
+}
+
+/* Header */
+
+.report-header {
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--pry-color);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.report-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1rem 0 8px;
+}
+
+.report-header p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Priority badge */
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--input-bg);
+    color: var(--text);
+}
+
+.priority-critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.priority-high {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Escalation information */
+
+.matrix-brief {
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    background: var(--fgcolor);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.matrix-brief strong {
+    color: var(--label-color);
+}
+
+.safety-note {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+/* Form container */
+
+.incident-form-container {
+    background: var(--fgcolor);
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    padding: 2rem;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+.report-form {
+    width: 100%;
+    max-width: none;
+}
+
+/* Form fields */
+
+.report-form .form-group {
+    margin-bottom: 1.4rem;
+}
+
+.report-form .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--label-color);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Apply auth input styles to Django widgets */
+
+.report-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.report-form select,
+.report-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--rad);
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.report-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.report-form select {
+    height: 52px;
+}
+
+.report-form textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.report-form input:focus,
+.report-form select:focus,
+.report-form textarea:focus {
+    outline: none;
+    border-color: var(--pry-color);
+    box-shadow: 0 0 0 4px var(--pry-color-transparent);
+    background: var(--fgcolor);
+}
+
+/* File input */
+
+.report-form input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px dashed var(--input-border);
+    border-radius: var(--rad);
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-size: 13px;
+}
+
+/* Checkbox and radio */
+
+.report-form input[type="checkbox"],
+.report-form input[type="radio"] {
+    accent-color: var(--pry-color);
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+}
+
+/* Help text and errors */
+
+.field-help {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.field-error,
+.report-form .errorlist {
+    display: block;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 13px;
+    list-style: none;
+    padding: 0;
+}
+
+.required-mark {
+    color: #dc2626;
+}
+
+/* Submit button */
+
+.btn-submit {
+    width: 100%;
+    height: 52px;
+    margin-top: 10px;
+    border: none;
+    border-radius: var(--rad);
+    background: var(--pry-color);
+    color: var(--fgcolor);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: var(--pry-color-dark);
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .report-page {
+        padding: 1rem;
+    }
+
+    .report-header h1 {
+        font-size: 24px;
+    }
+
+    .incident-form-container {
+        padding: 1.25rem;
+    }
+
+    .matrix-brief {
+        padding: 1rem;
+    }
+
+}

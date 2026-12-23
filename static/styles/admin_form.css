@@ -1,0 +1,450 @@
+
+/* =========================
+   Base Page Layout
+========================= */
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.form-page {
+    width: 100%;
+    padding: 24px;
+    background: #f7f8fa;
+    min-height: 100vh;
+} */
+
+.form-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+
+
+/* Product creation form dynamic element styles */
+/* The container holding all property boxes */
+.property-input-wrapper{
+    display: flex;
+    align-items: center;
+    /* gap: 4px; */
+}
+
+
+/* =========================
+   Form Cards
+========================= */
+.form-card {
+    background: var(--fgcolor);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.form-card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    background: var(--fgcolor);
+}
+
+.form-card-header h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--pry-color);
+}
+
+.form-card-body {
+    padding: 22px;
+}
+
+/* =========================
+   Form Layout
+========================= */
+.form-grid {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.two-columns {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    /* color: #374151; */
+}
+
+/* =========================
+   Django Fields Styling
+========================= */
+.product-form input[type="text"],
+.product-form input[type="number"],
+.product-form input[type="email"],
+.product-form input[type="file"],
+.product-form input[type="password"],
+.product-form select,
+.product-form textarea,
+.custom-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--fgcolor);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    margin-top: 0;
+}
+
+.product-form input[type="text"]:focus,
+.product-form input[type="number"]:focus,
+.product-form input[type="email"]:focus,
+.product-form input[type="password"]:focus,
+.product-form select:focus,
+.product-form textarea:focus,
+.custom-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.product-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* =========================
+   Select Styling
+========================= */
+.product-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%),
+                      linear-gradient(135deg, #6b7280 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% - 3px),
+                         calc(100% - 12px) calc(50% - 3px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 40px;
+}
+
+/* =========================
+   Field Errors
+========================= */
+.field-error {
+    font-size: 13px;
+    color: #dc2626;
+    line-height: 1.4;
+}
+
+/* =========================
+   Image Upload Section
+========================= */
+.image-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+
+.image-upload-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.image-upload-card label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.image-frame {
+    min-height: 150px;
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    /* background: var(--fgcolor); */
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.image-frame:hover {
+    border-color: var(--border);
+    background: var(--fgcolor);
+}
+
+.image-frame input[type="file"] {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* =========================
+   Checkbox
+========================= */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+}
+
+/* =========================
+   Property Section Header
+========================= */
+.property-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* =========================
+   Property Blocks
+========================= */
+.property-block {
+    border: 1px solid #dbe3ee;
+    background: #f9fafb;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.property-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.property-top h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.values-container {
+    margin-bottom: 14px;
+}
+
+.value-row {
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 140px;
+    gap: 16px;
+    align-items: end;
+}
+
+.value-action {
+    display: flex;
+    align-items: flex-end;
+}
+
+
+
+/* =========================
+   Form Actions
+========================= */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+
+
+
+/* =========================
+   Image Upload Section
+========================= */
+.image-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.image-upload-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.image-upload-card label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 992px) {
+    .image-upload-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-action .btn-danger {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-page {
+        /* padding: 16px; */
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .image-upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .property-header,
+    .property-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .form-actions .btn-success {
+        width: 100%;
+    }
+}
+
+/* Outer frame */
+.image-frame {
+    position: relative;
+    min-height: 220px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    /* background: #f8fafc; */
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.image-frame:hover {
+    border-color: var(--pry-color);
+    /* background: #eff6ff; */
+    transform: translateY(-2px);
+}
+
+/* Preview area */
+.image-preview-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+}
+
+/* Preview image */
+.preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.preview-image.active {
+    display: block;
+}
+
+/* Placeholder when no image */
+.image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #64748b;
+    text-align: center;
+    padding: 16px;
+}
+
+.image-placeholder span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.image-placeholder small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Hide ugly default file input, but keep clickable */
+.image-frame input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Optional: current file clear checkbox from Django (edit form) */
+.image-frame .clearable-file-input {
+    display: none;
+}

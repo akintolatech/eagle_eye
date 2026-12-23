@@ -1,0 +1,194 @@
+
+
+/* =========================
+    MAIN TABS
+========================= */
+
+.tabs-wrapper {
+    width: 100%;
+    border-bottom: 1px solid var(--pry-color);
+}
+
+.tabs {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    /* padding-left: 16px; */
+}
+
+.tab {
+    /* height: 52px; */
+    /* min-width: 233px; */
+    /* padding: 0 25px; */
+    padding: 10px 16px;
+    margin-right: 12px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    background: var(--fgcolor);
+    border: 1px solid #e0e0e0;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+/* .tab + .tab {
+    margin-left: 12px;
+} */
+
+.tab:hover {
+    background: #fafafa;
+}
+
+.tab.active {
+    color: var(--pry-color);
+    border-color: var(--pry-color);
+    border-bottom: 1px solid var(--fgcolor);
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+    SUB TAB
+========================= */
+
+.sub-navigation {
+    height: 81px;
+    border-bottom: 1px solid #e2e2e2;
+    background-color: var(--fgcolor);
+    display: flex;
+    align-items: center;
+
+    padding-left: 46px;
+}
+
+.sub-tab {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* =========================
+    PRODUCTS
+========================= */
+
+.products-section {
+    background: var(--fgcolor);
+    padding: 40px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.product-card {
+    min-height: 230px;
+    /* border: 1px solid #d8d8d8; */
+    border-radius: 5px;
+    /* padding: 18px; */
+    position: relative;
+    /* background: var(--fgcolor) */
+}
+
+/* =========================
+    CARD CONTENT
+========================= */
+
+.product-card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: var(--pry-color);
+}
+
+.product-card p {
+    /* color: #555; */
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* =========================
+    BEST VALUE
+========================= */
+
+.best-value {
+    position: absolute;
+    top: 17px;
+    right: 0;
+
+    background: #66ff00ff;
+    color: #111;
+
+    padding: 5px 10px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    border-radius: 5px 0 0 5px;
+}
+
+/* =========================
+    TAB CONTENT
+========================= */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* =========================
+    RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .tabs {
+        overflow-x: auto;
+        padding-left: 10px;
+    }
+
+    .tab {
+        min-width: 220px;
+        font-size: 18px;
+    }
+
+    .tab + .tab {
+        margin-left: 10px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .products-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .tab {
+        min-width: 180px;
+        height: 52px;
+        font-size: 16px;
+    }
+
+    .sub-navigation {
+        padding-left: 25px;
+        height: 65px;
+    }
+
+    .sub-tab {
+        font-size: 18px;
+    }
+}

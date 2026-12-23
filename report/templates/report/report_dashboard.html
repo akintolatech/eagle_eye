@@ -1,0 +1,76 @@
+{% extends "report/report_dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% trans "School Admin Dashboard" %}{% endblock %}
+{% block content %}
+
+<!-- Stats -->
+  <div class="stats-grid">
+      <a href="">
+        <div class="stat-card">
+          <div class="stat-info">
+            <h4>Ward</h4>
+            <div class="change positive">{{ request.user.profile.ward }}</div>
+          </div>
+          <div class="stat-icon"><img src="{% static 'img/icons/student.svg' %}" /></div>
+        </div>
+      </a>
+    
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>LGA</h4>
+        <div class="change positive">
+         {{ request.user.profile.lga}}
+        </div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/teacher.svg' %}" /></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>State</h4>
+        <div class="change positive">Adamawa</div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/product.svg' %}"/></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>All Systems Running Smooth</h4>
+        <div class="stat-value">
+          <span class="change positive">Status</span>
+        </div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/sales.svg' %}"/></div>
+    </div>
+  </div>
+
+
+    <!-- Right -->
+    <div class="card">
+      <div class="sales-header">
+        <div class="sales-title">{% trans "Incidence Reporting" %}</div>
+        <div class="sales-sub"><span>Click to Report an Incidence in your Ward</span></div>
+      </div>
+
+     <div class="grid-container">
+      {% for incident in incident_types %}
+        <a
+          class="incident-card priority-{{ incident.priority|lower }}"
+          href="{% url 'report:incident_report_create' incident.id %}"
+        >
+          <h3 class="incident-title">{{ incident.title }}</h3>
+          <span class="incident-priority">{{ incident.get_priority_display }}</span>
+        </a>
+      {% empty %}
+        <p class="empty-state">No incident types available.</p>
+      {% endfor %}
+    </div>
+
+
+    </div>
+
+{% endblock %}
+
+

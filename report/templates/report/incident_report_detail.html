@@ -1,0 +1,177 @@
+{% extends "report/report_dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Incident Details{% endblock %}
+
+{% block content %}
+
+<section class="report-detail">
+
+    <!-- Header -->
+    <header class="detail-header">
+
+        <a class="back-link" href="{% url 'report:report_dashboard' %}">
+            ← Back to Dashboard
+        </a>
+
+        <div class="detail-top">
+            <div>
+                <span class="detail-label">INCIDENT REFERENCE</span>
+                <h1>{{ report.reference }}</h1>
+            </div>
+
+            <span class="status-pill status-{{ report.status|lower }}">
+                {{ report.get_status_display }}
+            </span>
+        </div>
+
+        <div class="incident-type-info">
+            <span class="priority-badge priority-{{ report.incident_type.priority|lower }}">
+                {{ report.incident_type.get_priority_display }} Priority
+            </span>
+
+            <h2>{{ report.incident_type.title }}</h2>
+            <p>{{ report.incident_type.description }}</p>
+        </div>
+
+    </header>
+
+
+    <!-- Incident Information -->
+    <div class="detail-card">
+
+        <div class="section-heading">
+            <h2>Incident Information</h2>
+            <span>Report details</span>
+        </div>
+
+        <dl class="meta-grid">
+
+            <div class="meta-item">
+                <dt>Location</dt>
+                <dd>{{ report.lga }} / {{ report.ward }}</dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>Polling Unit</dt>
+                <dd>
+                    {% if report.polling_unit_code %}
+                        {{ report.polling_unit_code }}
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>Occurred At</dt>
+                <dd>{{ report.incident_datetime|date:"M d, Y · H:i" }}</dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>Submitted At</dt>
+                <dd>{{ report.submitted_at|date:"M d, Y · H:i" }}</dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>Escalation Deadline</dt>
+                <dd>
+                    {% if report.escalation_deadline %}
+                        {{ report.escalation_deadline|date:"M d, Y · H:i" }}
+                    {% else %}
+                        Not set
+                    {% endif %}
+                </dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>Visibility</dt>
+                <dd>{{ report.get_visibility_display }}</dd>
+            </div>
+
+            <div class="meta-item">
+                <dt>People Affected</dt>
+                <dd>{{ report.people_affected }}</dd>
+            </div>
+
+        </dl>
+
+    </div>
+
+
+    <!-- Description -->
+    <div class="detail-card">
+
+        <div class="section-heading">
+            <h2>Incident Description</h2>
+        </div>
+
+        <p class="detail-description">
+            {{ report.description|linebreaksbr }}
+        </p>
+
+    </div>
+
+
+    <!-- Action Taken -->
+    {% if report.action_taken %}
+
+        <div class="detail-card">
+
+            <div class="section-heading">
+                <h2>Action Taken</h2>
+            </div>
+
+            <p class="detail-description">
+                {{ report.action_taken|linebreaksbr }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Evidence -->
+    {% with evidence=report.evidence.all %}
+        {% if evidence %}
+
+            <div class="detail-card">
+
+                <div class="section-heading">
+                    <h2>Attached Evidence</h2>
+                    <span>Supporting media</span>
+                </div>
+
+                {% for item in evidence %}
+                    <div class="evidence-item">
+                        <div>
+                            <strong>{{ item.file.name }}</strong>
+                        </div>
+
+                        <a href="{{ item.file.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="evidence-link">
+                            View Evidence →
+                        </a>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- Footer -->
+    <div class="detail-footer">
+        <a class="btn-submit"
+           href="{% url 'report:report_dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

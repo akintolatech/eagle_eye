@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %}</title>
+  <link href="{% static 'styles/root.css' %}" rel="stylesheet">
+  <link href="{% static 'styles/auth.css' %}" rel="stylesheet">
+  <link type="image/x-icon" href="{% static 'img/logo.png' %}" rel="icon" />
+</head>
+<body>
+  {% block header %}
+  {% endblock %}
+
+  <div class="auth-container">
+    <div class="login-container">
+      {% block content %}
+      {% endblock %}
+    </div>
+
+    <div class="landing-container">
+     
+
+    </div>
+  </div>
+</body>
+</html>
