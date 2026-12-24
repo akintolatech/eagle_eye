@@ -407,15 +407,15 @@ a {
 }
 
 .mini-badge.orange {
-    background: linear-gradient(135deg, #60A5FA, #00BFFF);
+    background: linear-gradient(135deg, var(--pry-color), var(--sec-color) );
 }
 
 .mini-badge.blue {
-    background: linear-gradient(135deg, #00BFFF, #000CFF);
+    background: linear-gradient(135deg, var(--pry-color), var(--sec-color) );
 }
 
 .mini-badge.red {
-    background: linear-gradient(135deg, #60A5FA, #000CFF);
+    background: linear-gradient(135deg, var(--pry-color), var(--sec-color) );
 }
 
 .mini-value {
@@ -436,7 +436,7 @@ a {
 .progress-fill {
     height: 100%;
     border-radius: 10px;
-    background: #000CFF;
+    background: var(--pry-color);
 }
 
 /* SALES CHART CARD */

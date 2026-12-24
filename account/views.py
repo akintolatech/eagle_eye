@@ -15,7 +15,6 @@ from .forms import (
     ProfileEditForm
 )
 
-
 class CustomLoginView(LoginView):
     template_name = 'registration/login.html'  # your custom login page
 

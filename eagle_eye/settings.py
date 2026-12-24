@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "account.apps.AccountConfig",
-    'report.apps.ReportConfig'
+    'report.apps.ReportConfig',
+    'administrator.apps.AdministratorConfig',
 ]
 
 MIDDLEWARE = [

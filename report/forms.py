@@ -2,6 +2,32 @@ from django import forms
 from .models import IncidentReport, LGA, Ward
 
 
+class IncidentReportResponseForm(forms.ModelForm):
+
+    class Meta:
+        model = IncidentReport
+
+        fields = [
+            "status",
+            "admin_notes",
+        ]
+
+        widgets = {
+            "status": forms.Select(),
+            "admin_notes": forms.Textarea(attrs={
+                "rows": 5,
+                "placeholder": "Enter verification findings, administrative comments or response notes..."
+            }),
+        }
+
+        labels = {
+            "status": "Report Status",
+            "admin_notes": "Administrative Notes",
+        }
+
+
+
+
 class IncidentReportForm(forms.ModelForm):
 
     media_file = forms.FileField(

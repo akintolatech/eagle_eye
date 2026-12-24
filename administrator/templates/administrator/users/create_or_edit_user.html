@@ -1,0 +1,407 @@
+{% extends "school/dashboard/school_admin_dashboard.html" %}
+{% load static %}
+{% block title %} Create Student{% endblock %}
+
+{% block styles %}
+<link type="text/css" href="{% static 'styles/admin_form.css' %}" rel="stylesheet" />
+<link type="text/css" href="{% static 'styles/table.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+
+
+<div class="sub-navigation">
+    <div class="sub-tab">
+        {{ page_title }}
+    </div>
+</div>
+
+<section class="products-section">
+    <form method="POST"
+        enctype="multipart/form-data"
+        id="productForm"
+        class="product-form">
+
+        {% csrf_token %}
+
+        <div class="products">
+
+            <div clas="product-card">
+                <!--  Image -->
+                <div class="image-upload-card">
+
+                    <div class="image-frame">
+
+                        <div class="image-preview-wrapper">
+
+                            {% if form.instance.photo %}
+
+                                <img
+                                    src="{{ form.instance.photo.url }}"
+                                    alt="Teacher Photo"
+                                    id="preview-image"
+                                    class="preview-image active"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src=""
+                                    alt="Student Photo Preview"
+                                    id="preview-image"
+                                    class="preview-image"
+                                >
+
+                            {% endif %}
+
+                            <div
+                                class="image-placeholder {% if form.instance.photo %}hidden{% endif %}"
+                                id="placeholder-image">
+
+                                <span>Click to upload</span>
+                                <small>Student Photo</small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Custom file input -->
+                        <input
+                            type="file"
+                            name="{{ form.photo.html_name }}"
+                            id="{{ form.photo.id_for_label }}"
+                            accept="image/*"
+                            hidden
+                        >
+
+                        {% if form.photo.errors %}
+                            <div class="field-error">
+                                {{ form.photo.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>  
+            </div>
+
+            <div class="product-card">
+
+                <div class="form-page">
+
+                    <div class="form-wrapper">
+
+                        <!-- Teacher Details -->
+                        <section class="form-card">
+
+                            <div class="form-card-header">
+                                <h4>Student's Form 5</h4>
+                            </div>
+
+                            <div class="form-card-body">
+
+                                <div class="form-grid two-columns">
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.first_name.id_for_label }}">
+                                            First Name
+                                        </label>
+
+                                        {{ form.first_name }}
+
+                                        {% if form.first_name.errors %}
+                                            <div class="field-error">
+                                                {{ form.first_name.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.last_name.id_for_label }}">
+                                            Last Name
+                                        </label>
+
+                                        {{ form.last_name }}
+
+                                        {% if form.last_name.errors %}
+                                            <div class="field-error">
+                                                {{ form.last_name.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+                              
+
+                                <div class="form-grid two-columns">
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.username.id_for_label }}">
+                                            Username
+                                        </label>
+
+                                        {{ form.username }}
+
+                                        {% if form.username.errors %}
+                                            <div class="field-error">
+                                                {{ form.username.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.password.id_for_label }}">
+                                            Designation
+                                        </label>
+
+                                        {{ form.designation }}
+
+                                        {% if form.designation.errors %}
+                                            <div class="field-error">
+                                                {{ form.designation.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                
+
+                                </div>
+
+
+
+
+                                <div class="form-grid two-columns">
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.password.id_for_label }}">
+                                            Password
+                                        </label>
+
+                                        {{ form.password }}
+
+                                        {% if form.password.errors %}
+                                            <div class="field-error">
+                                                {{ form.password.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.confirm_password.id_for_label }}">
+                                            Confirm Password
+                                        </label>
+
+                                        {{ form.confirm_password }}
+
+                                        {% if form.confirm_password.errors %}
+                                            <div class="field-error">
+                                                {{ form.confirm_password.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                                <div class="form-grid two-columns">     
+                    
+                                    <div class="form-group">
+
+                                        <label for="{{ form.school_class.id_for_label }}">
+                                            Class
+                                        </label>
+
+                                        {{ form.school_class }}
+
+                                        {% if form.school_class.errors %}
+                                            <div class="field-error">
+                                                {{ form.school_class.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.password.id_for_label }}">
+                                            Access Code
+                                        </label>
+
+                                        {{ form.access_code }}
+
+                                        {% if form.access_code.errors %}
+                                            <div class="field-error">
+                                                {{ form.access_code.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                                <div class="form-grid two-columns">
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.email.id_for_label }}">
+                                            Email
+                                        </label>
+
+                                        {{ form.email }}
+
+                                        {% if form.email.errors %}
+                                            <div class="field-error">
+                                                {{ form.email.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label for="{{ form.phone_number.id_for_label }}">
+                                            Phone
+                                        </label>
+
+                                        {{ form.phone_number }}
+
+                                        {% if form.phone_number.errors %}
+                                            <div class="field-error">
+                                                {{ form.phone_number.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                
+
+
+                                
+
+                            </div>
+
+                        </section>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn action-btn">
+
+                                {% if student %}
+                                    Update Student
+                                {% else %}
+                                    Create Student
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<script>
+
+function setupImagePreview(inputId, previewId, placeholderId) {
+
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+    const placeholder = document.getElementById(placeholderId);
+
+    if (!input || !preview || !placeholder) return;
+
+    const uploadCard = document.querySelector('.image-upload-card');
+
+    // Open file picker when clicking the image box
+    uploadCard.addEventListener('click', function (e) {
+
+        if (e.target.closest('.field-error')) return;
+
+        input.click();
+
+    });
+
+    // Preview selected image
+    input.addEventListener('change', function () {
+
+        const file = this.files && this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+
+            alert('Please select a valid image.');
+
+            this.value = '';
+
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            preview.src = e.target.result;
+
+            preview.classList.add('active');
+
+            placeholder.classList.add('hidden');
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    setupImagePreview(
+        '{{ form.photo.id_for_label }}',
+        'preview-image',
+        'placeholder-image'
+    );
+
+});
+
+</script>
+
+{% endblock %}

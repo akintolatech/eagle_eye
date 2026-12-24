@@ -82,17 +82,17 @@
           <span>Dashboard</span>
         </a>
 
+        <a href="{% url 'my_profile' %}" class="menu-item {% if active_menu == 'profile' %}active{% endif %}">
+          <div class="menu-icon"><img src="{% static 'img/icons/result.svg' %}"/></div>
+          <span>Profile</span>
+        </a>
+
         <a href="{% url 'report:my_incident_reports' %}" class="menu-item {% if active_menu == 'report' %}active{% endif %}">
           <div class="menu-icon"><img src="{% static 'img/icons/result.svg' %}"/></div>
           <span>Reports</span>
         </a>
 
-         <a href="{% url 'my_profile' %}" class="menu-item {% if active_menu == 'profile' %}active{% endif %}">
-          <div class="menu-icon"><img src="{% static 'img/icons/result.svg' %}"/></div>
-          <span>Profile</span>
-        </a>
-
-        <form method="POST" action="{% url 'logout' %}" id="logoutForm">
+              <form method="POST" action="{% url 'logout' %}" id="logoutForm">
           {% csrf_token %}
           <a onclick="document.getElementById('logoutForm').submit();" class="menu-item">
             <div class="menu-icon"><img src="{% static 'img/icons/logout.svg' %}"/></div>

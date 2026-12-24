@@ -1,0 +1,755 @@
+{% extends "administrator/administrator_dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}Administrator{% endblock %}
+{% block content %}
+
+<!-- Stats -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>State</h4>
+        <div class="change positive">Adamawa</div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>Users</h4>
+        <div class="change positive">{{field_agents|length }}</div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>Reports</h4>
+        <div class="change positive">{{ reports|length }}</div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>System Health</h4>
+        <div class="stat-value">
+          <span class="change positive">Excellent</span>
+        </div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/sales.svg' %}"/></div>
+    </div>
+
+  </div>
+
+  <!-- Panels -->
+  <div class="panels">
+    <!-- Left -->
+    <div class="card">
+
+
+      <div class="donut-card">
+
+      <div class="donut-header">
+        <div>
+            <h3>Incident Status</h3>
+            <p>Overview of reported incidents</p>
+        </div>
+
+        <button class="donut-menu">
+            <i class="fas fa-ellipsis-h"></i>
+        </button>
+      </div>
+
+      <div class="donut-content">
+
+        <!-- DONUT CHART -->
+
+        <div class="donut-chart-container">
+
+            <svg
+                id="incidentDonut"
+                viewBox="0 0 240 240"
+            >
+
+                <circle
+                    cx="120"
+                    cy="120"
+                    r="85"
+                    class="donut-track"
+                />
+
+            </svg>
+
+            <div class="donut-center">
+
+                <span class="donut-total-label">
+                    Total Reports
+                </span>
+
+                <h2 id="donutTotal">0</h2>
+
+                <span class="donut-total-subtitle">
+                    All incidents
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- LEGEND -->
+
+        <div class="donut-legend" id="donutLegend">
+
+        </div>
+
+      </div>
+
+      </div>
+
+  
+
+
+      <!-- <div class="active-users-title">{% trans "Best Performing Students" %}</div>
+      <div class="active-users-sub">About <span>(+67%)</span> {% trans " of scores needs to be entered" %}</div> -->
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <h5><span class="mini-badge orange"></span>VA Akintola</h5>
+          <div class="mini-value">55.6%</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 60%;"></div>
+          </div>
+        </div>
+
+        <div class="mini-stat">
+          <h5><span class="mini-badge blue"></span> BJ Hadd..</h5>
+          <div class="mini-value">52.6%</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <div class="mini-stat">
+          <h5><span class="mini-badge orange"></span> IH Ali</h5>
+          <div class="mini-value">49%</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 35%;"></div>
+          </div>
+        </div>
+
+        <div class="mini-stat">
+          <h5><span class="mini-badge red"></span> SB Bola</h5>
+          <div class="mini-value">20%</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!-- Right -->
+    <div class="card">
+
+      <!-- <div class="bar-group" id="barGroup"></div> -->
+      
+      <div class="sales-header">
+        <div class="sales-title" style="color: white;">Incidence Per LGA</div>
+        <div class="sales-sub"><span>↑ 4%</span> {% trans "students performed better in 2nd CA" %}</div>
+      </div>
+
+      <div class="chart-area">
+        <div class="y-labels">
+          <span>0</span>
+          <span>100</span>
+          <span>200</span>
+          <span>300</span>
+          <span>400</span>
+          <span>500</span>
+        </div>
+
+        <div class="plot">
+          <svg class="line-svg" id="lineChart"
+              viewBox="0 0 1000 300"
+              preserveAspectRatio="none">
+
+            <!-- Primary blue fill -->
+            <path id="yellowFill"
+                  fill="rgba(67, 24, 255, 0.10)"></path>
+
+            <!-- Secondary blue fill -->
+            <path id="redFill"
+                  fill="#00bfff3b"></path>
+
+            <!-- Primary blue line -->
+            <path id="yellowLine"
+                  fill="none"
+                  stroke="#4318FF"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+
+            <!-- Secondary blue line -->
+            <path id="redLine"
+                  fill="none"
+                  stroke="#00BFFF"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <div class="x-labels">
+          <span>{% trans "Apr" %}</span>
+          <span>{% trans "May" %}</span>
+          <span>{% trans "Jun" %}</span>
+          <span>{% trans "Jul" %}</span>
+          <span>{% trans "Aug" %}</span>
+          <span>{% trans "Sep" %}</span>
+          <span>{% trans "Oct" %}</span>
+          <span>{% trans "Nov" %}</span>
+          <span>{% trans "Dec" %}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <style>
+    /* ==========================================
+   INCIDENT STATUS DONUT
+========================================== */
+
+.donut-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+
+/* HEADER */
+
+.donut-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.donut-header h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #202124;
+    margin: 0 0 6px;
+}
+
+.donut-header p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}
+
+.donut-menu {
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+/* CHART LAYOUT */
+
+.donut-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 25px;
+}
+
+
+/* DONUT CHART */
+
+.donut-chart-container {
+    position: relative;
+    width: 220px;
+    max-width: 55%;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+}
+
+#incidentDonut {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    transform: rotate(-90deg);
+}
+
+
+/* BACKGROUND TRACK */
+
+.donut-track {
+    fill: none;
+    stroke: #f1f2f4;
+    stroke-width: 22;
+}
+
+
+/* DONUT SEGMENTS */
+
+.donut-segment {
+    fill: none;
+    stroke-width: 22;
+    stroke-linecap: butt;
+    transition: stroke-dasharray 0.4s ease;
+}
+
+
+/* CENTER TEXT */
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-total-label {
+    color: #999;
+    font-size: 11px;
+}
+
+.donut-center h2 {
+    color: #202124;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.donut-total-subtitle {
+    color: #999;
+    font-size: 11px;
+}
+
+
+/* LEGEND */
+
+.donut-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.donut-legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.donut-legend-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.donut-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.donut-legend-name {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.donut-legend-value {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.donut-legend-value strong {
+    display: block;
+    font-size: 13px;
+    color: #333;
+    font-weight: 600;
+}
+
+.donut-legend-value span {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .donut-card {
+        padding: 16px;
+    }
+
+    .donut-content {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .donut-chart-container {
+        width: 210px;
+        max-width: 100%;
+    }
+
+    .donut-legend {
+        width: 100%;
+    }
+
+}
+  </style>
+
+
+
+<script>
+  // ==========================================
+// EAGLE EYE INCIDENT STATUS DONUT
+// Vanilla JavaScript + SVG
+// ==========================================
+
+const donutSvg = document.getElementById("incidentDonut");
+
+const donutLegend = document.getElementById("donutLegend");
+
+const donutTotal = document.getElementById("donutTotal");
+
+
+// ==========================================
+// 1. STATIC INCIDENT DATA
+// ==========================================
+
+const donutData = [
+
+    {
+        name: "Escalated",
+        value: 18,
+        color: "#e74c3c"
+    },
+
+    {
+        name: "Investigating",
+        value: 42,
+        color: "#3498db"
+    },
+
+    {
+        name: "Pending",
+        value: 25,
+        color: "#f39c12"
+    },
+
+    {
+        name: "Resolved",
+        value: 115,
+        color: "#27ae60"
+    }
+
+];
+
+
+// ==========================================
+// 2. DONUT CONFIGURATION
+// ==========================================
+
+const donutConfig = {
+
+    centerX: 120,
+
+    centerY: 120,
+
+    radius: 85,
+
+    strokeWidth: 22,
+
+    gap: 3
+
+};
+
+
+// ==========================================
+// 3. CALCULATE TOTAL
+// ==========================================
+
+const totalReports = donutData.reduce(
+
+    (total, item) => total + item.value,
+
+    0
+
+);
+
+
+// ==========================================
+// 4. SVG ELEMENT CREATOR
+// ==========================================
+
+function createDonutElement(tag, attributes = {}) {
+
+    const element = document.createElementNS(
+
+        "http://www.w3.org/2000/svg",
+
+        tag
+
+    );
+
+    Object.entries(attributes).forEach(([key, value]) => {
+
+        element.setAttribute(key, value);
+
+    });
+
+    return element;
+
+}
+
+
+// ==========================================
+// 5. DRAW DONUT CHART
+// ==========================================
+
+function drawDonutChart() {
+
+    // CLEAR PREVIOUS SEGMENTS
+
+    donutSvg.querySelectorAll(".donut-segment").forEach(
+
+        segment => segment.remove()
+
+    );
+
+
+    // CIRCUMFERENCE
+
+    const circumference =
+
+        2 * Math.PI * donutConfig.radius;
+
+
+    // TOTAL ANGLE OFFSET
+
+    let accumulatedLength = 0;
+
+
+    // UPDATE CENTER TOTAL
+
+    donutTotal.textContent = totalReports.toLocaleString();
+
+
+    // DRAW EACH SEGMENT
+
+    donutData.forEach((item, index) => {
+
+
+        // CALCULATE PERCENTAGE
+
+        const percentage =
+
+            item.value / totalReports;
+
+
+        // SEGMENT LENGTH
+
+        const segmentLength =
+
+            percentage * circumference;
+
+
+        // ACCOUNT FOR VISUAL GAP
+
+        const visibleLength = Math.max(
+
+            0,
+
+            segmentLength - donutConfig.gap
+
+        );
+
+
+        // CREATE SVG CIRCLE
+
+        const segment = createDonutElement("circle", {
+
+            cx: donutConfig.centerX,
+
+            cy: donutConfig.centerY,
+
+            r: donutConfig.radius,
+
+            class: "donut-segment",
+
+            stroke: item.color,
+
+            "stroke-dasharray":
+
+                `${visibleLength} ${circumference - visibleLength}`,
+
+            "stroke-dashoffset": -accumulatedLength
+
+        });
+
+
+        // TOOLTIP
+
+        const tooltip = createDonutElement("title");
+
+        tooltip.textContent =
+
+            `${item.name}: ${item.value} reports (${(percentage * 100).toFixed(1)}%)`;
+
+
+        segment.appendChild(tooltip);
+
+
+        donutSvg.appendChild(segment);
+
+
+        // UPDATE OFFSET FOR NEXT SEGMENT
+
+        accumulatedLength += segmentLength;
+
+    });
+
+}
+
+
+// ==========================================
+// 6. BUILD DONUT LEGEND
+// ==========================================
+
+function buildDonutLegend() {
+
+    donutLegend.innerHTML = "";
+
+
+    donutData.forEach(item => {
+
+
+        const percentage =
+
+            (item.value / totalReports) * 100;
+
+
+        // LEGEND ITEM
+
+        const legendItem = document.createElement("div");
+
+        legendItem.className = "donut-legend-item";
+
+
+        // LEFT SIDE
+
+        const legendInfo = document.createElement("div");
+
+        legendInfo.className = "donut-legend-info";
+
+
+        // COLOR DOT
+
+        const dot = document.createElement("span");
+
+        dot.className = "donut-legend-dot";
+
+        dot.style.backgroundColor = item.color;
+
+
+        // STATUS NAME
+
+        const name = document.createElement("span");
+
+        name.className = "donut-legend-name";
+
+        name.textContent = item.name;
+
+
+        legendInfo.appendChild(dot);
+
+        legendInfo.appendChild(name);
+
+
+        // RIGHT SIDE
+
+        const valueContainer = document.createElement("div");
+
+        valueContainer.className = "donut-legend-value";
+
+
+        const count = document.createElement("strong");
+
+        count.textContent = item.value.toLocaleString();
+
+
+        const percentageText = document.createElement("span");
+
+        percentageText.textContent =
+
+            `${percentage.toFixed(1)}%`;
+
+
+        valueContainer.appendChild(count);
+
+        valueContainer.appendChild(percentageText);
+
+
+        // APPEND
+
+        legendItem.appendChild(legendInfo);
+
+        legendItem.appendChild(valueContainer);
+
+
+        donutLegend.appendChild(legendItem);
+
+    });
+
+}
+
+
+// ==========================================
+// 7. INITIALIZE DONUT
+// ==========================================
+
+function buildDonutChart() {
+
+    drawDonutChart();
+
+    buildDonutLegend();
+
+}
+
+
+// INITIALIZE
+
+buildDonutChart();
+</script>
+
+
+{% endblock %}

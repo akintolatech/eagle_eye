@@ -65,7 +65,7 @@ def incident_report_create(request, incident_type_id):
                 request,
                 f"Report {report.reference} submitted. Escalation SLA: {incident_type.escalation_minutes} min.",
             )
-            return redirect("report:incident_report_detail", reference=report.reference)
+            return redirect("report:report_dashboard")
     else:
         form = IncidentReportForm(user=request.user)
 
@@ -77,16 +77,16 @@ def incident_report_create(request, incident_type_id):
     return render(request, "report/incident_detail_form.html", context)
 
 
-@login_required
-def incident_report_detail(request, reference):
-    report = get_object_or_404(
-        IncidentReport.objects.select_related(
-            "incident_type", "agent", "lga", "ward"
-        ).prefetch_related("media"),
-        reference=reference,
-    )
-    return render(request, "report/incident_report_detail.html", {"report": report})
-
+# @login_required
+# def incident_report_detail(request, reference):
+#     report = get_object_or_404(
+#         IncidentReport.objects.select_related(
+#             "incident_type", "agent", "lga", "ward"
+#         ).prefetch_related("media"),
+#         reference=reference,
+#     )
+#     return render(request, "report/incident_report_detail.html", {"report": report})
+#
 
 
 @login_required
