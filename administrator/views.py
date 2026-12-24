@@ -116,6 +116,7 @@ def incident_report_detail(request, pk):
     )
 
 
+
 @login_required
 @user_passes_test(lambda user: user.is_staff or user.is_superuser)
 @require_POST
