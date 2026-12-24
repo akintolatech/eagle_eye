@@ -447,7 +447,7 @@ a {
 .sales-title {
     font-size: 16px;
     font-weight: 700;
-    color: #1E3A5F;
+    color: var(--pry-color);
     margin-bottom: 8px;
 }
 

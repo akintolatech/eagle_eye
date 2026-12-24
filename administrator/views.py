@@ -107,6 +107,7 @@ def incident_report_detail(request, pk):
     context = {
         "report": report,
         "form": form,
+        'active_menu': 'reports'
     }
 
     return render(

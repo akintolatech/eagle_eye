@@ -10,7 +10,7 @@
     <link type="text/css" href="{% static 'styles/dashboard.css' %}" rel="stylesheet" >
     <link type="text/css" href="{% static 'styles/reports.css' %}" rel="stylesheet" >
     <link type="x-icon" href="{% static 'img/logo.png' %}" rel="icon" />
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     {% block styles %}
 
     {% endblock %}
@@ -86,7 +86,7 @@
 
   </div>
 
-
+  
   <script>
     // Mobile Sidebar Toggle
     const menuToggle = document.getElementById("menuToggle");
@@ -162,6 +162,6 @@
     buildChart();
   </script>
 
-  
+
 </body>
 </html>
