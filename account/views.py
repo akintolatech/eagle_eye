@@ -52,8 +52,8 @@ def register(request):
 
         if user_form.is_valid():
 
-            # Get the email address
-            email = user_form.cleaned_data['email']
+            # Get the user's email address
+            user_email = user_form.cleaned_data['email']
 
             # Generate a 6-digit OTP
             otp = str(secrets.randbelow(900000) + 100000)
@@ -61,6 +61,7 @@ def register(request):
             # Get the unsaved user instance
             new_user = user_form.save(commit=False)
 
+            # Collect registration data
             registration_data = {}
 
             for field in new_user._meta.concrete_fields:
@@ -70,12 +71,11 @@ def register(request):
 
                 value = getattr(new_user, field.attname)
 
-                # Convert datetime and date objects to JSON-compatible strings
+                # Convert date and datetime objects to JSON-compatible strings
                 if isinstance(value, (datetime, date)):
                     value = value.isoformat()
 
                 registration_data[field.name] = value
-
 
             # Store LGA and Ward separately
             lga = user_form.cleaned_data.get('lga')
@@ -89,12 +89,12 @@ def register(request):
                 user_form.cleaned_data['password']
             )
 
-            # Store the hashed OTP
+            # Hash the OTP
             otp_hash = make_password(otp)
 
             # Create or update pending registration
             PendingRegistration.objects.update_or_create(
-                email=email,
+                email=user_email,
                 defaults={
                     'registration_data': registration_data,
                     'password_hash': password_hash,
@@ -103,36 +103,100 @@ def register(request):
                 }
             )
 
-            # Send OTP to email
+            # Email subject
             subject = 'EAGLE EYE - Email Verification'
 
+            # HTML email content
             html_message = f"""
+            <!DOCTYPE html>
             <html>
-            <body style="font-family: Arial, sans-serif; color: #333;">
-                <h2>EAGLE EYE</h2>
-                <p>Hello,</p>
-                <p>Your account verification code is:</p>
-                <h1 style="letter-spacing: 5px;">{otp}</h1>
-                <p>This code expires in 10 minutes.</p>
-                <p>If you did not initiate this registration, please ignore this email.</p>
-                <p>Thank you,<br>EAGLE EYE Team</p>
+            <head>
+                <meta charset="UTF-8">
+                <title>EAGLE EYE Email Verification</title>
+            </head>
+
+            <body style="
+                margin: 0;
+                padding: 30px;
+                background-color: #f4f6f9;
+                font-family: Arial, sans-serif;
+                color: #333;
+            ">
+
+                <div style="
+                    max-width: 500px;
+                    margin: auto;
+                    padding: 30px;
+                    background-color: #ffffff;
+                    border-radius: 10px;
+                    text-align: center;
+                ">
+
+                    <h2 style="color: #003151;">
+                        EAGLE EYE
+                    </h2>
+
+                    <p>Hello,</p>
+
+                    <p>
+                        Thank you for registering with EAGLE EYE.
+                        Please use the verification code below
+                        to complete your registration.
+                    </p>
+
+                    <h1 style="
+                        letter-spacing: 8px;
+                        color: #003151;
+                        font-size: 32px;
+                    ">
+                        {otp}
+                    </h1>
+
+                    <p>
+                        This verification code expires in
+                        <strong>10 minutes</strong>.
+                    </p>
+
+                    <p style="font-size: 13px; color: #777;">
+                        If you did not initiate this registration,
+                        please ignore this email.
+                    </p>
+
+                    <p>
+                        Thank you,<br>
+                        <strong>EAGLE EYE Team</strong>
+                    </p>
+
+                </div>
+
             </body>
             </html>
             """
 
-            email = EmailMultiAlternatives(
+            # Create email message
+            email_message = EmailMultiAlternatives(
                 subject=subject,
-                body=f"Your EAGLE EYE verification code is {otp}. It expires in 10 minutes.",
+                body=(
+                    f"Your EAGLE EYE verification code is {otp}. "
+                    "It expires in 10 minutes."
+                ),
                 from_email=settings.DEFAULT_FROM_EMAIL,
-                to=[email],
+                to=[user_email],
             )
 
-            email.attach_alternative(html_message, "text/html")
-            email.send()
+            # Attach HTML version
+            email_message.attach_alternative(
+                html_message,
+                "text/html"
+            )
 
-            # Store email in session
-            request.session['pending_registration_email'] = email
+            # Send email
+            email_message.send()
 
+            # Store the user's email address in the session
+            request.session['pending_registration_email'] = user_email
+
+            # Success message
             messages.success(
                 request,
                 'A verification code has been sent to your email.'
@@ -147,7 +211,9 @@ def register(request):
     return render(
         request,
         'account/register.html',
-        {'user_form': user_form}
+        {
+            'user_form': user_form
+        }
     )
 
 
