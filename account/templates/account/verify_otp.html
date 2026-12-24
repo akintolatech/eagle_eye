@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Verify Your Account{% endblock %}
+
+{% block content %}
+
+<div class="auth-form">
+    
+    <a href="/" class="auth-brand">
+        <img src="{% static 'img/logo.png' %}" alt="Eagle Eye">
+        <span>Eagle Eye</span>
+    </a>
+
+
+    <h2>Verify Your Email</h2>
+
+    <p>
+        We have sent a 6-digit verification code to
+        <strong>{{ email }}</strong>.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <label for="otp">Enter Verification Code</label>
+
+            <div class="input-wrapper">
+                <!-- Email SVG Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H4.5A2.25 2.25 0 0 1 2.25 17.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5H4.5a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                </svg>
+
+                <input
+                    type="text"
+                    name="otp"
+                    id="otp"
+                    class="form-control"
+                    maxlength="6"
+                    minlength="6"
+                    pattern="[0-9]{6}"
+                    placeholder="Enter 6-digit OTP"
+                    required
+                    autofocus
+                    autocomplete="one-time-code"
+                >
+            
+            </div>
+            
+        </div>
+
+        <button type="submit" class="btn btn-submit btn-pry">
+            Verify Account
+        </button>
+
+        <p class="auth-footer">
+            Did not Receive OTP? <a href="{% url 'register' %}"> Send Again </a> 
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -49,6 +49,30 @@ def field_agents_list(request):
 
 
 
+@login_required
+@user_passes_test(lambda user: user.is_staff or user.is_superuser)
+@require_POST
+def delete_field_agent(request, pk):
+
+    field_agent = get_object_or_404(
+        Profile,
+        pk=pk,
+        role=Profile.Role.AGENT
+    )
+
+    user = field_agent.user
+
+    user.delete()
+
+    messages.success(
+        request,
+        "Field agent deleted successfully."
+    )
+
+    return redirect("administrator:field_agents_list")
+
+
+
 def report_admin(request):
 
     reports = IncidentReport.objects.all()

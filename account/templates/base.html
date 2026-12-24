@@ -15,8 +15,19 @@
 
   <div class="auth-container">
     <div class="login-container">
-      {% block content %}
-      {% endblock %}
+        
+        {% if messages %}
+        <div class="toast-container" id="toast-container">
+            {% for message in messages %}
+                <div class="toast" role="status" aria-live="polite">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}   
+
+        {% block content %}
+        {% endblock %}
     </div>
 
     <div class="landing-container">

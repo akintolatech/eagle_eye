@@ -125,13 +125,13 @@ class IncidentReport(models.Model):
 
     agent = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='incident_reports'
     )
 
     incident_type = models.ForeignKey(
         IncidentType,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='reports'
     )
 

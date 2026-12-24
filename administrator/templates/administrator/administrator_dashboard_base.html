@@ -82,7 +82,18 @@
       {% endblock %}
       </section>
 
+
     </main>
+
+    {% if messages %}
+    <div class="toast-container" id="toast-container">
+        {% for message in messages %}
+            <div class="toast" role="status" aria-live="polite">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}   
 
   </div>
 
@@ -161,6 +172,8 @@
 
     buildChart();
   </script>
+
+  
 
 
 </body>

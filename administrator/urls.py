@@ -7,6 +7,11 @@ app_name = 'administrator'
 urlpatterns = [
     path('administrator_dashboard/', views.administrator_dashboard, name='administrator_dashboard'),
     path('field_agents_list', views.field_agents_list, name='field_agents_list'),
+    path(
+        "field_agent/<int:pk>/delete/",
+        views.delete_field_agent,
+        name="delete_field_agent"
+    ),
     path('report_admin/', views.report_admin, name='report_admin'),
 
     path(

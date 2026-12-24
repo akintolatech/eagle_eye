@@ -31,15 +31,15 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
+    "account.apps.AccountConfig",
+    'report.apps.ReportConfig',
+    'administrator.apps.AdministratorConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "account.apps.AccountConfig",
-    'report.apps.ReportConfig',
-    'administrator.apps.AdministratorConfig',
 ]
 
 MIDDLEWARE = [
@@ -135,17 +135,23 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = 'administration:administration_dashboard'
+LOGIN_REDIRECT_URL = 'login'
 LOGOUT_REDIRECT_URL = '/'
 LOGIN_URL = 'login'
 LOGOUT_URL = 'logout'
 
 
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'mail.zenith-achievers.com'
-# EMAIL_PORT = 465
-# EMAIL_USE_SSL = True
-# EMAIL_USE_TLS = False
-# EMAIL_HOST_USER = key.email
-# EMAIL_HOST_PASSWORD = key.password
-# DEFAULT_FROM_EMAIL = 'zenith@zenith-achievers.com'
+# EMAIL CONFIGURATION (GMAIL)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
+
+EMAIL_HOST_USER = "akintolatechnologies@gmail.com"
+EMAIL_HOST_PASSWORD = "ntvh xuno tkpb muct"
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+SERVER_EMAIL = EMAIL_HOST_USER
+
