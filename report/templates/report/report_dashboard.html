@@ -7,17 +7,15 @@
 
 <!-- Stats -->
   <div class="stats-grid">
-      <a href="">
-        <div class="stat-card">
-          <div class="stat-info">
-            <h4>Ward</h4>
-            <div class="change positive">{{ request.user.profile.ward }}</div>
-          </div>
-          <div class="stat-icon"><img src="{% static 'img/icons/student.svg' %}" /></div>
-        </div>
-      </a>
-    
-
+      
+    <div class="stat-card">
+      <div class="stat-info">
+        <h4>Ward</h4>
+        <div class="change positive">{{ request.user.profile.ward }}</div>
+      </div>
+      <div class="stat-icon"><img src="{% static 'img/icons/student.svg' %}" /></div>
+    </div>
+      
     <div class="stat-card">
       <div class="stat-info">
         <h4>LGA</h4>
