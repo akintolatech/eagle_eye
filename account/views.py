@@ -450,6 +450,7 @@ def my_profile(request):
                 'Please correct the errors in the form.'
             )
 
+
     else:
 
         user_form = UserEditForm(
