@@ -21,6 +21,15 @@ from django.db import transaction
 from django.contrib import messages
 from .models import Profile, PendingRegistration
 from datetime import date, datetime
+from rest_framework_simplejwt.views import TokenObtainPairView
+from .serializers import LoginSerializer
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+from .models import Profile
+from .serializers import ProfileSerializer
+
 
 
 from .forms import (
@@ -41,6 +50,12 @@ class CustomLoginView(LoginView):
         else:
             # Normal users go to normal dashboard
             return reverse_lazy('report:report_dashboard')
+
+
+
+class LoginView(TokenObtainPairView):
+
+    serializer_class = LoginSerializer
 
 
 
@@ -457,3 +472,35 @@ def my_profile(request):
         'account/profile.html',
         context
     )
+
+
+# APIs
+class ProfileView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        try:
+            profile = Profile.objects.select_related(
+                'user',
+                'ward',
+                'lga'
+            ).get(user=request.user)
+
+            serializer = ProfileSerializer(
+                profile,
+                context={'request': request}
+            )
+
+            return Response({
+                'success': True,
+                'profile': serializer.data
+            })
+
+        except Profile.DoesNotExist:
+
+            return Response({
+                'success': False,
+                'message': 'Profile not found.'
+            }, status=404)

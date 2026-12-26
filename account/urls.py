@@ -1,10 +1,26 @@
 from django.urls import path
 from django.contrib.auth import views as auth_views
-from . import views
+from rest_framework_simplejwt.views import TokenRefreshView
 
+from . import views
+from .views import LoginView, ProfileView
 
 urlpatterns = [
+
+    # APIs
+    path('login/', LoginView.as_view(), name='api_login'),
+    path('refresh/', TokenRefreshView.as_view(), name='api_token_refresh'),
+
+    path(
+        'auth/profile/',
+        ProfileView.as_view(),
+        name='profile'
+    ),
+
+
+
     path('', views.CustomLoginView.as_view(), name='login'),
+
 
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 

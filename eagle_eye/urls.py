@@ -24,7 +24,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('account.urls')),
     path('report_dashboard/', include('report.urls')),
-    path('administrator/', include('administrator.urls'))
+    path('administrator/', include('administrator.urls')),
+    path('api/auth/', include('account.urls')),
 ]
 
 
