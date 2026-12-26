@@ -23,28 +23,37 @@ class LoginSerializer(TokenObtainPairSerializer):
 
 
 
+
 class ProfileSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(
+        source='user.username',
+        read_only=True
+    )
+
+    email = serializers.EmailField(
+        source='user.email',
+        read_only=True
+    )
+
     photo = serializers.SerializerMethodField()
-    email = serializers.CharField(source='user.email')
+
     ward = serializers.StringRelatedField(read_only=True)
     lga = serializers.StringRelatedField(read_only=True)
-
 
     class Meta:
         model = Profile
         fields = [
             'username',
-            'photo'
+            'photo',
             'email',
             'ward',
             'lga',
         ]
 
-
     def get_photo(self, obj):
-        request = self.context.get("request")
+        request = self.context.get('request')
 
-        if obj.photo and hasattr(obj.photo, "url"):
+        if obj.photo and hasattr(obj.photo, 'url'):
             if request:
                 return request.build_absolute_uri(obj.photo.url)
 
