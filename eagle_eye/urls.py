@@ -25,6 +25,8 @@ urlpatterns = [
     path('', include('account.urls')),
     path('report_dashboard/', include('report.urls')),
     path('administrator/', include('administrator.urls')),
+
+    # APIs
     path('api/auth/', include('account.urls')),
 ]
 

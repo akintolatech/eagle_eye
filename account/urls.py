@@ -17,8 +17,6 @@ urlpatterns = [
         name='profile'
     ),
 
-
-
     path('', views.CustomLoginView.as_view(), name='login'),
 
 

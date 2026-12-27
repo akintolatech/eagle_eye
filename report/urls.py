@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from .views import IncidentTypeListView, IncidentTypeDetailView
 
 app_name = 'report'
 
@@ -13,4 +14,18 @@ urlpatterns = [
         views.my_incident_reports,
         name='my_incident_reports'
     ),
+
+    path(
+        'incident-types/',
+        IncidentTypeListView.as_view(),
+        name='incident-type-list'
+    ),
+
+    path(
+        'incident-types/<int:pk>/',
+        IncidentTypeDetailView.as_view(),
+        name='incident-type-detail'
+    ),
+
+
 ]

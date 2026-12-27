@@ -4,9 +4,12 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
 
 from .forms import IncidentReportForm
 from .models import IncidentReport, IncidentType, ReportMedia
+from .serializers import IncidentTypeSerializer
 
 
 def _detect_media_type(uploaded_file):
@@ -110,3 +113,38 @@ def my_incident_reports(request):
     }
 
     return render(request, 'report/my_reports.html', context)
+
+
+
+# APIs
+class IncidentTypeListView(generics.ListAPIView):
+
+    serializer_class = IncidentTypeSerializer
+    permission_classes = [IsAuthenticated]
+
+    queryset = IncidentType.objects.filter(
+        is_active=True
+    ).order_by('priority', 'title')
+
+
+class IncidentTypeDetailView(generics.RetrieveAPIView):
+
+    serializer_class = IncidentTypeSerializer
+    permission_classes = [IsAuthenticated]
+
+    queryset = IncidentType.objects.filter(
+        is_active=True
+    )
+
+
+
+
+
+
+
+
+
+
+
+
+

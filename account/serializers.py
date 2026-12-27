@@ -36,7 +36,6 @@ class ProfileSerializer(serializers.ModelSerializer):
     )
 
     photo = serializers.SerializerMethodField()
-
     ward = serializers.StringRelatedField(read_only=True)
     lga = serializers.StringRelatedField(read_only=True)
 
