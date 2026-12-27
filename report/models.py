@@ -157,14 +157,19 @@ class IncidentReport(models.Model):
 
     description = models.TextField()
 
-    people_affected = models.PositiveIntegerField(default=0)
+    people_affected = models.PositiveIntegerField(default=50)
 
     visibility = models.CharField(
         max_length=10,
-        choices=VISIBILITY_CHOICES
+        choices=VISIBILITY_CHOICES,
+        default='SEEN',
+        blank=True
     )
 
-    action_taken = models.TextField(blank=True)
+    action_taken = models.TextField(
+        blank=True,
+        default='Reported'
+    )
 
     status = models.CharField(
         max_length=15,
