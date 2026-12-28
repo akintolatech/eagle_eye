@@ -1,0 +1,284 @@
+{% extends "administrator/administrator_dashboard_base.html" %}
+{% load static %}
+
+{% block title %} {{ lga.name }} Wards {% endblock %}
+
+{% block styles %}
+<style>
+.ward-page {
+    width: 100%;
+    max-width: var(--max);
+    margin: auto;
+    color: var(--text);
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.breadcrumb-nav a {
+    color: var(--pry-color);
+    text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+    text-decoration: underline;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.lga-info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.lga-info-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.lga-info-card h4 {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.lga-info-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.ward-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ward-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 20px;
+    transition: .2s ease;
+    box-shadow: 0 3px 12px var(--soft-shadow);
+}
+
+.ward-card:hover {
+    border-color: var(--pry-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px var(--box-shadow);
+    color: var(--text);
+}
+
+.ward-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.ward-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--sec-color-transparent);
+    color: var(--pry-color);
+    font-size: 19px;
+}
+
+.ward-card h4 {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.ward-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.ward-card-footer {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.report-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.report-count strong {
+    color: var(--text);
+    font-size: 18px;
+}
+
+.view-label {
+    color: var(--pry-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-state {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--rad);
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 35px;
+    color: var(--pry-color);
+}
+
+@media(max-width: 900px) {
+    .ward-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .ward-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h2 {
+        font-size: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="ward-page">
+
+    <div class="breadcrumb-nav">
+        <a href="{% url 'administrator:lga-list' %}">
+            Local Government Areas
+        </a>
+        <i class="bi bi-chevron-right"></i>
+        <span>{{ lga.name }}</span>
+    </div>
+
+    <div class="page-heading">
+        <h2>{{ lga.name }} Wards</h2>
+        <p>Select a ward to view its incident reports.</p>
+    </div>
+
+    <div class="lga-info-card">
+
+        <div class="lga-info-icon">
+            <i class="bi bi-map"></i>
+        </div>
+
+        <div>
+            <h4>{{ lga.name }}</h4>
+            <p>Local Government Area</p>
+        </div>
+
+    </div>
+
+    <h4 class="section-heading">Available Wards</h4>
+
+    <div class="ward-grid">
+
+        {% for ward in wards %}
+
+        <a href="{% url 'administrator:ward-reports' ward.id %}"
+           class="ward-card">
+
+            <div class="ward-card-header">
+                <!-- <div class="ward-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div> -->
+
+                <i class="bi bi-arrow-up-right"
+                   style="color:var(--muted);"></i>
+            </div>
+
+            <h4>{{ ward.name }}</h4>
+            <p>{{ lga.name }}</p>
+
+            <div class="ward-card-footer">
+
+                <div class="report-count">
+                    <i class="bi bi-clipboard-data"></i>
+                    <strong>{{ ward.reports_count }}</strong>
+                    <span>Reports</span>
+                </div>
+
+                <span class="view-label">View Reports →</span>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <div class="empty-state" style="grid-column:1/-1;">
+            <i class="bi bi-geo-alt"></i>
+            <h5>No Wards Found</h5>
+            <p>No active wards have been registered under {{ lga.name }}.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,480 @@
+{% extends "administrator/administrator_dashboard_base.html" %}
+{% load static %}
+
+{% block title %} {{ ward.name }} Reports {% endblock %}
+
+{% block styles %}
+<style>
+.reports-page {
+    width: 100%;
+    max-width: var(--max);
+    margin: auto;
+    color: var(--text);
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.breadcrumb-nav a {
+    color: var(--pry-color);
+    text-decoration: none;
+}
+
+.page-heading {
+    margin-bottom: 23px;
+}
+
+.page-heading h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.report-overview {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.report-overview-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.report-overview-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+    font-size: 20px;
+}
+
+.report-overview h4 {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.report-overview p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.report-total {
+    text-align: right;
+}
+
+.report-total strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.report-total span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.filter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-form select {
+    min-width: 190px;
+    padding: 10px 13px;
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-size: 13px;
+}
+
+.filter-btn {
+    background: var(--pry-color);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 19px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background: var(--pry-color-dark);
+}
+
+.reset-link {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.table-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.table-header h4 {
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.table-header span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.report-table th {
+    padding: 14px 17px;
+    background: var(--bgcolor);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.report-table td {
+    padding: 15px 17px;
+    font-size: 12px;
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+}
+
+.report-table tbody tr:hover {
+    background: var(--pry-color-transparent);
+}
+
+.report-reference {
+    color: var(--pry-color);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.report-reference:hover {
+    text-decoration: underline;
+}
+
+.priority-badge,
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.priority-p1 {
+    background: rgba(239,68,68,.12);
+    color: #EF4444;
+}
+
+.priority-p2 {
+    background: rgba(245,158,11,.14);
+    color: #D97706;
+}
+
+.priority-p3 {
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+}
+
+.status-unverified {
+    background: rgba(245,158,11,.13);
+    color: #D97706;
+}
+
+.status-verifying {
+    background: rgba(59,130,246,.13);
+    color: #3B82F6;
+}
+
+.status-verified {
+    background: rgba(16,185,129,.13);
+    color: #10B981;
+}
+
+.status-rejected {
+    background: rgba(239,68,68,.13);
+    color: #EF4444;
+}
+
+.status-escalated {
+    background: rgba(168,85,247,.13);
+    color: #A855F7;
+}
+
+.status-resolved {
+    background: rgba(100,116,139,.13);
+    color: var(--muted);
+}
+
+.view-btn {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.view-btn:hover {
+    background: var(--pry-color);
+    color: white;
+}
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    display: block;
+    font-size: 35px;
+    color: var(--pry-color);
+    margin-bottom: 10px;
+}
+
+@media(max-width: 600px) {
+    .page-heading h2 {
+        font-size: 20px;
+    }
+
+    .report-overview {
+        align-items: flex-start;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 13px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="reports-page">
+
+    <div class="breadcrumb-nav">
+        <a href="{% url 'administrator:lga-list' %}">LGAs</a>
+        <i class="bi bi-chevron-right"></i>
+
+        <a href="{% url 'administrator:ward-list' lga.id %}">
+            {{ lga.name }}
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+        <span>{{ ward.name }}</span>
+    </div>
+
+    <div class="page-heading">
+        <h2>Incident Reports</h2>
+        <p>Review incidents reported within this ward.</p>
+    </div>
+
+    <div class="report-overview">
+
+        <div class="report-overview-info">
+
+            <div class="report-overview-icon">
+                <i class="bi bi-geo-alt"></i>
+            </div>
+
+            <div>
+                <h4>{{ ward.name }}</h4>
+                <p>{{ lga.name }} Local Government Area</p>
+            </div>
+
+        </div>
+
+        <div class="report-total">
+            <strong>{{ reports|length }}</strong>
+            <span>Matching Reports</span>
+        </div>
+
+    </div>
+
+    <div class="filter-card">
+
+        <form method="GET" class="filter-form">
+
+            <select name="status">
+                <option value="">All Report Statuses</option>
+
+                {% for value, label in statuses %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="filter-btn">
+                <i class="bi bi-funnel"></i>
+                Apply Filter
+            </button>
+
+            {% if selected_status %}
+            <a href="{% url 'administrator:ward-reports' ward.id %}"
+               class="reset-link">
+                Clear Filter
+            </a>
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <h4>Reports in {{ ward.name }}</h4>
+            <span>{{ reports|length }} records</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>REFERENCE</th>
+                        <th>INCIDENT TYPE</th>
+                        <th>PRIORITY</th>
+                        <th>AGENT</th>
+                        <th>PEOPLE AFFECTED</th>
+                        <th>STATUS</th>
+                        <th>SUBMITTED</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for report in reports %}
+
+                    <tr>
+
+                        <td>
+                            <a class="report-reference"
+                               href="{% url 'administrator:report-detail' report.id %}">
+                                {{ report.reference }}
+                            </a>
+                        </td>
+
+                        <td>{{ report.incident_type.title }}</td>
+
+                        <td>
+                            <span class="priority-badge priority-{{ report.incident_type.priority|lower }}">
+                                {{ report.incident_type.priority }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ report.agent.get_full_name|default:report.agent.username }}
+                        </td>
+
+                        <td>{{ report.people_affected }}</td>
+
+                        <td>
+                            <span class="status-badge status-{{ report.status|lower }}">
+                                {{ report.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ report.submitted_at|date:"d M Y, H:i" }}</td>
+
+                        <td>
+                            <a href="{% url 'administrator:report-detail' report.id %}"
+                               class="view-btn">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-state">
+                                <i class="bi bi-clipboard-x"></i>
+                                <h5>No Incident Reports</h5>
+                                <p>No reports match the selected criteria.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

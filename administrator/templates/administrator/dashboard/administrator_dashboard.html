@@ -12,7 +12,7 @@
         <h4>State</h4>
         <div class="change positive">Adamawa</div>
       </div>
-      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+      <div class="stat-icon"><img src="{% static 'img/mountains.svg' %}" /></div>
     </div>
 
     <div class="stat-card">
@@ -20,7 +20,7 @@
         <h4>Users</h4>
         <div class="change positive">{{field_agents|length }}</div>
       </div>
-      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+      <div class="stat-icon"><img src="{% static 'img/users.svg' %}" /></div>
     </div>
 
     <div class="stat-card">
@@ -28,7 +28,7 @@
         <h4>Reports</h4>
         <div class="change positive">{{ reports|length }}</div>
       </div>
-      <div class="stat-icon"><img src="{% static 'img/icons/money.svg' %}" /></div>
+      <div class="stat-icon"><img src="{% static 'img/detective.svg' %}" /></div>
     </div>
 
     <div class="stat-card">
@@ -38,19 +38,20 @@
           <span class="change positive">Excellent</span>
         </div>
       </div>
-      <div class="stat-icon"><img src="{% static 'img/icons/sales.svg' %}"/></div>
+      <div class="stat-icon"><img src="{% static 'img/pulse.svg' %}"/></div>
     </div>
 
   </div>
 
   <!-- Panels -->
   <div class="panels">
+
     <!-- Left -->
     <div class="card">
 
         <div class="sales-header">
             <div class="sales-title" >Incidence Escalation Matrix</div>
-            <div class="sales-sub"><span>↑ 4%</span> Critical levels Relationship</div>
+            <div class="sales-sub"><span>MAX: </span>P1 Critical</div>
         </div>
 
         <div class="chart-container polar-chart-container">
@@ -65,7 +66,7 @@
       
       <div class="sales-header">
         <div class="sales-title" >Incidence Per LGA</div>
-        <div class="sales-sub"><span>↑ 4%</span> {% trans "students performed better in 2nd CA" %}</div>
+        <div class="sales-sub"><span>Most Incidences: </span>Song LGA</div>
       </div>
 
       <div class="chart-container lga-chart-container">
@@ -75,8 +76,6 @@
 
     </div>
   </div>
-
-
 
 <style>
     .lga-chart-container {

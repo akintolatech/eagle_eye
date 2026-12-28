@@ -36,17 +36,22 @@
       <nav class="menu">
 
         <a href="{% url 'administrator:administrator_dashboard' %}" class="menu-item {% if active_menu == 'dashboard' %}active{% endif %}" >
-          <div class="menu-icon"><img src="{% static 'img/icons/dashboard.svg' %}"/></div>
+          <div class="menu-icon"><img src="{% static 'img/dashboard.svg' %}"/></div>
           <span>Dashboard</span>
         </a>
 
         <a href="{% url 'administrator:field_agents_list' %}" class="menu-item {% if active_menu == 'users' %}active{% endif %}">
-          <div class="menu-icon"><img src="{% static 'img/icons/store.svg' %}"/></div>
+          <div class="menu-icon"><img src="{% static 'img/users.svg' %}"/></div>
           <span>Users</span>
         </a>
 
+        <a href="{% url 'administrator:lga-list' %}" class="menu-item {% if active_menu == 'lga' %}active{% endif %}" >
+          <div class="menu-icon"><img src="{% static 'img/ward.svg' %}"/></div>
+          <span>LGA/Wards</span>
+        </a>
+
         <a href="{% url 'administrator:report_admin' %}" class="menu-item {% if active_menu == 'reports' %}active{% endif %}" >
-          <div class="menu-icon"><img src="{% static 'img/icons/store.svg' %}"/></div>
+          <div class="menu-icon"><img src="{% static 'img/detective.svg' %}"/></div>
           <span>Reports</span>
         </a>
 
@@ -69,7 +74,7 @@
         
         <div class="topbar-right">
             <img src="{% if request.user.profile.photo %} {{ request.user.profile.photo.url }} {% else %} {% static 'img/user.jpg' %} {% endif %}" alt="profile" style="border-radius: 50%; width:46px; height: 46px ; cursor: pointer;" onclick="toggleDropdown()" />
-            <div class="breadcrumb"><p>{{ request.user.username }}/{{ request.user.profile.get_role_display }}</p></div>
+            <div class="breadcrumb"><p>{{ request.user.username }}</p></div>
             <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
         </div>
 

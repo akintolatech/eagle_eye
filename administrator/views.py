@@ -1,9 +1,10 @@
 from django.contrib import messages
+from django.db.models import Count, Q
 from django.shortcuts import render
 
 from account.models import Profile
 from report.forms import IncidentReportResponseForm
-from report.models import IncidentReport
+from report.models import IncidentReport, LGA, Ward
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
@@ -159,3 +160,161 @@ def incident_report_delete(request, pk):
     )
 
     return redirect("administrator:report_admin")
+
+
+
+
+
+
+
+# ==========================================
+# 1. LGA LIST
+# ==========================================
+
+@login_required
+def lga_list(request):
+
+    lgas = LGA.objects.filter(
+        is_active=True
+    ).annotate(
+        wards_count=Count(
+            'wards',
+            filter=Q(wards__is_active=True),
+            distinct=True
+        ),
+        reports_count=Count(
+            'incident_reports',
+            distinct=True
+        )
+    )
+
+    total_wards = Ward.objects.filter(
+        is_active=True,
+        lga__is_active=True
+    ).count()
+
+    total_reports = IncidentReport.objects.count()
+
+    return render(
+        request,
+        'administrator/lga/lga_list.html',
+        {
+            'lgas': lgas,
+            'total_wards': total_wards,
+            'total_reports': total_reports,
+            'active_menu': "lga"
+        }
+    )
+
+
+# ==========================================
+# 2. WARDS IN AN LGA
+# ==========================================
+
+@login_required
+def ward_list(request, lga_id):
+
+    lga = get_object_or_404(
+        LGA,
+        id=lga_id,
+        is_active=True
+    )
+
+    wards = Ward.objects.filter(
+        lga=lga,
+        is_active=True
+    ).annotate(
+        reports_count=Count(
+            'incident_reports',
+            distinct=True
+        )
+    ).order_by('name')
+
+    return render(
+        request,
+        'administrator/lga/ward_list.html',
+        {
+            'lga': lga,
+            'wards': wards,
+            'active_menu': "lga"
+        }
+    )
+
+
+# ==========================================
+# 3. INCIDENT REPORTS IN A WARD
+# ==========================================
+
+@login_required
+def ward_reports(request, ward_id):
+
+    ward = get_object_or_404(
+        Ward.objects.select_related('lga'),
+        id=ward_id,
+        is_active=True
+    )
+
+    reports = IncidentReport.objects.filter(
+        ward=ward
+    ).select_related(
+        'agent',
+        'incident_type',
+        'lga',
+        'ward'
+    ).order_by('-submitted_at')
+
+    # Optional status filter.
+    selected_status = request.GET.get('status', '')
+
+    valid_statuses = dict(
+        IncidentReport.STATUS_CHOICES
+    )
+
+    if selected_status in valid_statuses:
+        reports = reports.filter(
+            status=selected_status
+        )
+    else:
+        selected_status = ''
+
+    return render(
+        request,
+        'administrator/lga/ward_reports.html',
+        {
+            'ward': ward,
+            'lga': ward.lga,
+            'reports': reports,
+            'statuses': IncidentReport.STATUS_CHOICES,
+            'selected_status': selected_status,
+            'active_menu': "lga"
+        }
+    )
+
+
+# ==========================================
+# 4. INCIDENT REPORT DETAILS
+# ==========================================
+
+@login_required
+def report_detail(request, report_id):
+
+    report = get_object_or_404(
+        IncidentReport.objects.select_related(
+            'agent',
+            'incident_type',
+            'lga',
+            'ward'
+        ).prefetch_related('media'),
+        id=report_id
+    )
+
+    return render(
+        request,
+        'administrator/lga/report_detail.html',
+        {
+            'report': report,
+            'active_menu': "reports"
+        }
+    )
+
+

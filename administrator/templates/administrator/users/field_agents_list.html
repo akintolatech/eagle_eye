@@ -31,7 +31,7 @@
                         <th>Wards</th>      
                         <th>Reports</th>  
                         <th>Seen</th>     
-                        <th colspan="2">Actions</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,16 +41,12 @@
                             <img src="{% if agent.photo %} {{ agent.photo.url }} {% else %} {% static 'img/user.jpg' %}  {% endif %}" />
                         </td>
                         <td data-label="Name">{{ agent.user.username }}</td>
-                        <td data-label="Class">{{ agent.lga }}</td>
-                        <td data-label="Class">{{ agent.ward }}</td>
-                         <td data-label="Status">Active</td>
-                          <td data-label="Status">{{ agent.user.last_login }}</td>
+                        <td data-label="LGA">{{ agent.lga }}</td>
+                        <td data-label="Wards">{{ agent.ward }}</td>
+                         <td data-label="Reports">Active</td>
+                          <td data-label="Seen">{{ agent.user.last_login }}</td>
 
                         <td data-label="Action">
-
-                            <a href="">
-                                <img src="{% static 'img/icons/edit.svg' %}" />
-                            </a>
 
                             <form action="{% url 'administrator:delete_field_agent' agent.pk %}" method="post" style="display:inline;">
                                 {% csrf_token %}

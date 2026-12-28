@@ -1,0 +1,301 @@
+{% extends "administrator/administrator_dashboard_base.html" %}
+{% load static %}
+
+{% block title %} Local Government Areas {% endblock %}
+
+{% block styles %}
+<style>
+.lga-page {
+    width: 100%;
+    /* max-width: var(--max); */
+    margin: auto;
+    color: var(--text);
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0 0 7px;
+    color: var(--text);
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.location-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 12px var(--soft-shadow);
+}
+
+.summary-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.summary-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.summary-card strong {
+    font-size: 23px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+}
+
+.lga-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.lga-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: .2s ease;
+    box-shadow: 0 3px 12px var(--soft-shadow);
+    display: block;
+}
+
+.lga-card:hover {
+    border-color: var(--pry-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px var(--box-shadow);
+    color: var(--text);
+}
+
+.lga-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.lga-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--pry-color-transparent);
+    color: var(--pry-color);
+    font-size: 20px;
+}
+
+.card-arrow {
+    color: var(--muted);
+    font-size: 19px;
+}
+
+.lga-card h4 {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.lga-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 18px;
+}
+
+.lga-card-stats {
+    display: flex;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.lga-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lga-stat strong {
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.lga-stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.empty-state {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--rad);
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 35px;
+    color: var(--pry-color);
+    margin-bottom: 12px;
+}
+
+@media(max-width: 900px) {
+    .lga-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .location-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .lga-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h2 {
+        font-size: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="lga-page">
+
+    <div class="page-heading">
+        <div>
+            <h2>Local Government Areas</h2>
+            <p>Monitor incident reports across all local government areas.</p>
+        </div>
+    </div>
+
+    <div class="location-summary">
+
+        <div class="summary-card">
+            <div class="stat-icon">
+                <img src="{% static 'img/bank.svg' %}"/>
+            </div>
+            <div>
+                <small>Active LGAs</small>
+                <strong>{{ lgas|length }}</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="stat-icon">
+                <img src="{% static 'img/ward.svg' %}"/>
+            </div>
+            <div>
+                <small>Total Wards</small>
+                <strong>{{ total_wards|default:"—" }}</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="stat-icon">
+                <img src="{% static 'img/detective.svg' %}"/>
+            </div>
+            <div>
+                <small>Total Reports</small>
+                <strong>{{ total_reports|default:"—" }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="section-heading">Select a Local Government Area</h4>
+
+    <div class="lga-grid">
+
+        {% for lga in lgas %}
+
+        <a href="{% url 'administrator:ward-list' lga.id %}"
+           class="lga-card">
+
+            <!-- <div class="lga-card-top">
+                <div class="lga-icon">
+                    <i class="bi bi-map"></i>
+                </div>
+
+                <i class="bi bi-arrow-up-right card-arrow"></i>
+            </div> -->
+
+            <h4>{{ lga.name }}</h4>
+            <p>Local Government Area</p>
+
+            <div class="lga-card-stats">
+
+                <div class="lga-stat">
+                    <strong>{{ lga.wards_count }}</strong>
+                    <span>Wards</span>
+                </div>
+
+                <div class="lga-stat">
+                    <strong>{{ lga.reports_count }}</strong>
+                    <span>Incident Reports</span>
+                </div>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <div class="empty-state" style="grid-column: 1/-1;">
+            <i class="bi bi-map"></i>
+            <h5>No LGAs Available</h5>
+            <p>There are currently no active local government areas.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
